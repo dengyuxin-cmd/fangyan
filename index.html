@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国汉语方言地图</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@400;500;600;700&family=Source+Han+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/tagcloud.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/echarts.js"></script>
+    <script src="js/map.js"></script>
+    
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">汉语方言地图</a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active">首页</a></li>
+                <li><a href="#intro" class="nav-link">概览</a></li>
+                <li><a href="#dialects" class="nav-link">方言介绍</a></li>
+                <li><a href="#dialect-stats" class="nav-link">方言统计</a></li>
+                <li><a href="#interactive-map" class="nav-link">互动地图</a></li>
+                <li><a href="#dialect-protection" class="nav-link">方言保护</a></li>
+                <li><a href="#dialect-recognition" class="nav-link">方言识别</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 第一部分：首页 -->
+    <section id="home" class="section home-section">
+        <div class="home-content">
+            <h1>乡音图鉴</h1>
+            <p>小组成员：甄旭晨  朱雨轩  谭旭辉  邓育鑫</p>
+            <a href="#intro" class="scroll-down">向下滚动了解更多</a>
+        </div>
+    </section>
+
+    <!-- 第二部分：总体介绍 -->
+    <section id="intro" class="section intro-section">
+        <div class="container">
+            <h2>中国汉语方言概览</h2>
+            <div class="dialect-map">
+                <img src="images/中国方言-01.png" alt="中国汉语方言分布图">
+            </div>
+            <div class="intro-text">
+                <div class="quote-container">
+                    <p class="quote">语言是我们共有的精神家园，流淌着文化基因，凝结着情感认同，记录着时代风貌。</p>
+                    <p class="quote-source">《人民日报》（2023年09月14日05版）</p>
+                </div>
+                <p>  汉语方言是中国语言文化的重要组成部分，反映了各地不同的历史传统和文化特色。根据语言学分类，现代汉语方言主要分为七大方言区：官话、吴语、湘语、赣语、客家话、粤语和闽语。其中官话分布最广，使用人口最多。</p>
+              
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <!-- 第三部分：具体方言介绍 -->
+    <section id="dialects" class="section dialects-section">
+        <div class="container">
+            <h2>主要官话方言介绍</h2>
+            
+            <!-- 东北官话 -->
+            <div class="dialect-item">
+                <div class="dialect-image">
+                    <img src="images/东北官话.JPG" alt="东北官话分布图">
+                </div>
+                <div class="dialect-description">
+                    <h3>东北官话</h3>
+                    <p>  东北官话是官话方言的一个分支，主要分布在黑龙江、吉林、辽宁三省，以及内蒙古东部和河北东北部地区。使用人口约1.2亿。</p>
+                    <p>东北官话的特点是语音清晰、语调平缓，带有明显的儿化音现象。语法结构与普通话较为接近，但在词汇方面具有浓厚的地方色彩，如"咋地"（怎么了）、"埋汰"（脏）等特色词汇。</p>
+                    <p>由于历史上多次移民和多民族融合，东北官话形成了独特的语言风格，既保留了中原官话的基本特征，又吸收了满语、蒙古语等少数民族语言成分。</p>
+                </div>
+            </div>
+            
+            <!-- 北京官话 -->
+            <div class="dialect-item">
+                <div class="dialect-image">
+                    <img src="images/北京官话.JPG" alt="北京官话分布图">
+                </div>
+                <div class="dialect-description">
+                    <h3>北京官话</h3>
+                    <p>  北京官话是官话方言中最具影响力的次方言之一，主要分布在北京及其周边地区，包括河北北部、天津部分地区以及辽宁朝阳等地。使用人口约3000万。</p>
+                    <p>北京官话是现代标准汉语（普通话）形成的主要基础，其语音系统相对完整，四声分明，儿化音丰富。北京话中的许多表达方式已成为现代汉语的标准用法。</p>
+                    <p>北京官话不仅体现了深厚的历史文化底蕴，还随着政治、经济、文化中心的地位影响着全国的语言发展。老北京话中的"您吃了吗？"等问候方式体现了北京人热情好客的文化特点。</p>
+                </div>
+            </div>
+            
+            <!-- 中原官话 -->
+            <div class="dialect-item">
+                <div class="dialect-image">
+                    <img src="images/中原官话.JPG" alt="中原官话分布图">
+                </div>
+                <div class="dialect-description">
+                    <h3>中原官话</h3>
+                    <p>  中原官话是官话方言中分布范围最广的次方言，主要分布在河南、山东南部、河北南部、山西南部、陕西中部、甘肃东部、青海东部、宁夏南部、江苏北部、安徽北部等地区。使用人口约1.8亿，是官话方言中使用人数最多的次方言之一。</p>
+                    <p>中原官话是古汉语发展的重要基础，保留了大量古汉语的语音特征。其特点是声调平稳，音韵和谐，语法结构与普通话较为接近，但在词汇和语音方面具有浓厚的中原文化色彩。</p>
+                    <p>作为中华文明的核心区域，中原官话区历史悠久，文化底蕴深厚。这里是华夏文明的发源地，孕育了灿烂的殷商文化、周文化等，形成了独特的语言文化体系，对全国其他方言的发展产生了重要影响。</p>
+                </div>
+            </div>
+            
+            <!-- 西南官话 -->
+            <div class="dialect-item">
+                <div class="dialect-image">
+                    <img src="images/西南官话.JPG" alt="西南官话分布图">
+                </div>
+                <div class="dialect-description">
+                    <h3>西南官话</h3>
+                    <p>  西南官话是官话方言中使用人口最多的次方言，主要分布在四川、重庆、贵州、云南、湖北西部、湖南西北部、广西北部等地区。使用人口约2.6亿，占官话总人口的27%左右。</p>
+                    <p>西南官话的特点是声调相对简单，一般只有4个声调，没有儿化音，语音柔和流畅。在词汇方面保留了一些古汉语词汇，同时也吸收了当地少数民族语言的成分，形成了独特的语言风格。</p>
+                    <p>西南官话区地形复杂，历史上相对封闭，使得各地方言在保持基本特征的同时，又形成了各具特色的地方变体。如四川话、重庆话、贵阳话等，虽然都属于西南官话，但在语音、词汇、语调等方面都有明显差异。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第四部分：主题方言统计 -->
+    <section id="dialect-stats" class="section stats-section">
+        <div class="container">
+            <h2>方言统计</h2>
+            <div class="stats-container">
+                <div class="stats-info">
+                    <h3 class="tagcloud-title">方言统计</h3>
+                    <div id="echarts-container" style="width: 100%; height: 500px;"></div>
+                    <div id="dialect-info" class="dialect-info">
+                        <h3>方言详细信息</h3>
+                        <div id="dialect-content">
+                            <p>请点击上方水球查看对应方言的详细信息</p>
+                        </div>
+                        <div id="dialect-audio" class="dialect-audio">
+                            <!-- 音频将在这里动态加载 -->
+                        </div>
+                    </div>
+                </div>
+                <div class="stats-map">
+                    <div class="stats-visual">
+                        <h3>方言分布统计</h3>
+                        <p>以下地图展示了中国主要方言的分布密度情况：</p>
+                        <div class="stats-placeholder">
+                            <div id="dialect-map" style="width: 100%; height: 500px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);"></div>
+                        </div>
+                        <div class="stats-data">
+                            <h4>主要方言使用人口统计</h4>
+                            <p style="font-size: 12px; color: #666; margin-bottom: 15px;">* 柱状图高度采用对数比例显示，以便更好地展示不同规模方言的对比。将鼠标悬停在柱状图上可查看详细数值。</p>
+                            <div class="histogram-container">
+                                <div class="histogram-bar" data-dialect="官话" data-population="96000" data-log-height="90%">
+                                    <div class="bar" style="height: 90%;"></div>
+                                    <div class="bar-label">官话</div>
+                                    <div class="bar-value">9.6亿</div>
+                                </div>
+                                <div class="histogram-bar" data-dialect="吴语" data-population="8000" data-log-height="48%">
+                                    <div class="bar" style="height: 48%;"></div>
+                                    <div class="bar-label">吴语</div>
+                                    <div class="bar-value">8000万</div>
+                                </div>
+                                <div class="histogram-bar" data-dialect="粤语" data-population="7000" data-log-height="44%">
+                                    <div class="bar" style="height: 44%;"></div>
+                                    <div class="bar-label">粤语</div>
+                                    <div class="bar-value">7000万</div>
+                                </div>
+                                <div class="histogram-bar" data-dialect="闽语" data-population="6000" data-log-height="39%">
+                                    <div class="bar" style="height: 39%;"></div>
+                                    <div class="bar-label">闽语</div>
+                                    <div class="bar-value">6000万</div>
+                                </div>
+                                <div class="histogram-bar" data-dialect="客家话" data-population="5000" data-log-height="34%">
+                                    <div class="bar" style="height: 34%;"></div>
+                                    <div class="bar-label">客家话</div>
+                                    <div class="bar-value">5000万</div>
+                                </div>
+                                <div class="histogram-bar" data-dialect="湘语" data-population="4000" data-log-height="27%">
+                                    <div class="bar" style="height: 27%;"></div>
+                                    <div class="bar-label">湘语</div>
+                                    <div class="bar-value">4000万</div>
+                                </div>
+                                <div class="histogram-bar" data-dialect="赣语" data-population="3000" data-log-height="20%">
+                                    <div class="bar" style="height: 20%;"></div>
+                                    <div class="bar-label">赣语</div>
+                                    <div class="bar-value">3000万</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第五部分：交互式地图 -->
+    <section id="interactive-map" class="section map-section">
+        <div class="container">
+            <h2>方言分布互动地图</h2>
+            <div class="map-container">
+                <div id="map"></div>
+                <div id="info-panel">
+                    <div id="info-content">
+                        <h3>方言信息面板</h3>
+                        <p>请点击地图上的标记点查看对应方言的详细介绍和语音样本。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第六部分：方言保护 -->
+    <section id="dialect-protection" class="section protection-section">
+        <div class="container">
+            <h2>方言保护 - 守护语言文化的多样性</h2>
+            
+            <!-- 濒危态势概览 -->
+            <div class="protection-overview">
+                <div class="crisis-stats">
+                    <div class="crisis-grid">
+                        <div class="crisis-item">
+                            <div class="crisis-number">130+</div>
+                            <div class="crisis-label">濒危方言</div>
+                            <div class="crisis-desc">处于严重濒危状态</div>
+                        </div>
+                        <div class="crisis-item">
+                            <div class="crisis-number">60%</div>
+                            <div class="crisis-label">使用人口下降</div>
+                            <div class="crisis-desc">近30年降幅</div>
+                        </div>
+                        <div class="crisis-item">
+                            <div class="crisis-number">20+</div>
+                            <div class="crisis-label">已消失方言</div>
+                            <div class="crisis-desc">近50年内</div>
+                        </div>
+                        <div class="crisis-item">
+                            <div class="crisis-number">80%</div>
+                            <div class="crisis-label">青少年流失</div>
+                            <div class="crisis-desc">不再使用方言</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 濒危方言案例 -->
+            <div class="endangered-cases">
+                <h3>濒危方言案例</h3>
+                <div class="cases-grid">
+                    <div class="case-item critically-endangered">
+                        <div class="case-header">
+                            <h4>土话（湖南）</h4>
+                            <span class="endangerment-level">严重濒危</span>
+                        </div>
+                        <div class="case-stats">
+                            <div class="stat">
+                                <span class="stat-label">使用人口</span>
+                                <span class="stat-value">约5万人</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">30年降幅</span>
+                                <span class="stat-value">85%</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">青少年使用率</span>
+                                <span class="stat-value">仅3%</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">主要分布</span>
+                                <span class="stat-value">湖南西南部</span>
+                            </div>
+                        </div>
+                        <div class="case-description">
+                            湘南土话是湖南省西南部的一种独特方言，保留了大量古汉语特征。1990年代尚有30余万人使用，如今仅剩约5万人，且多为60岁以上老人。年轻人大量外流到城市工作，30岁以下能熟练使用土话的人数不足3%，面临断代危机。
+                        </div>
+                    </div>
+
+                    <div class="case-item endangered">
+                        <div class="case-header">
+                            <h4>徽语（安徽）</h4>
+                            <span class="endangerment-level">濒危</span>
+                        </div>
+                        <div class="case-stats">
+                            <div class="stat">
+                                <span class="stat-label">使用人口</span>
+                                <span class="stat-value">约50万人</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">20年降幅</span>
+                                <span class="stat-value">60%</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">儿童掌握率</span>
+                                <span class="stat-value">12%</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">主要分布</span>
+                                <span class="stat-value">安徽南部山区</span>
+                            </div>
+                        </div>
+                        <div class="case-description">
+                            徽语是安徽省南部的一种古老方言，具有独特的语音系统和词汇体系。2000年时使用人口约120万，如今仅剩50万，降幅达60%。更严重的是，12岁以下儿童中能听懂徽语的仅占12%，能流利使用的不到5%，代际传承基本中断。
+                        </div>
+                    </div>
+
+                    <div class="case-item vulnerable">
+                        <div class="case-header">
+                            <h4>平话（广西）</h4>
+                            <span class="endangerment-level">脆弱</span>
+                        </div>
+                        <div class="case-stats">
+                            <div class="stat">
+                                <span class="stat-label">使用人口</span>
+                                <span class="stat-value">约200万人</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">40年降幅</span>
+                                <span class="stat-value">75%</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">学生使用率</span>
+                                <span class="stat-value">18%</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">主要分布</span>
+                                <span class="stat-value">广西北部</span>
+                            </div>
+                        </div>
+                        <div class="case-description">
+                            广西平话历史上曾是重要的交流语言，1980年代使用人口达800万。随着普通话推广和城镇化进程，如今仅剩约200万人使用，降幅高达75%。调查显示，当地中小学生在校使用平话的比例仅为18%，多数学生认为"平话土气"，主动放弃使用。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 方言保护的重要意义 -->
+            <div class="protection-importance">
+                <h3>保护方言刻不容缓</h3>
+                <div class="importance-content">
+                    <div class="importance-section">
+                        <p>方言不仅是交流工具，更是文化基因的重要载体。城镇化进程加速、教育体系标准化、媒体同质化以及经济因素驱动，导致方言使用环境急剧缩小。每一种方言都承载着丰富的历史信息和文化密码，是地域文化认同的重要标志。</p>
+                        <div class="urgent-call">
+                            <p class="urgent-text">当前中国方言正面临前所未有的生存危机：过去30年间，全国130多种方言的使用人口平均下降60%以上，其中20多种已完全消失。保护方言就是维护语言文化多样性，传承历史文化记忆，为后代留下宝贵的文化遗产。一旦方言消失，不仅是语言的损失，更是整个文化生态系统的破坏，因此<span class="highlight-urgent">保护方言刻不容缓</span>。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+    
+    <!-- 第七部分：方言识别 -->
+    <section id="dialect-recognition" class="section identification-section">
+        <div class="identification-container">
+            <h2>方言识别 - 听听你的乡音</h2>
+            <p>上传一段音频，让AI来识别其中的方言类型</p>
+            <div class="identification-box">
+                <!-- 上传区域 -->
+                <div class="upload-section">
+                    <label for="audio-file" class="upload-btn">
+                        <input type="file" id="audio-file" accept="audio/*" />
+                        <span id="upload-btn-text">选择音频文件</span>
+                    </label>
+                    <p class="file-info" style="display: none;"></p>
+                </div>
+                
+                <!-- 音频预览区域 -->
+                <div class="audio-preview">
+                    <h4>音频预览</h4>
+                    <audio id="audio-element" controls></audio>
+                </div>
+                
+                <!-- 识别按钮 -->
+                <button id="identify-btn" class="identify-btn">开始识别</button>
+                
+                <!-- 加载状态 -->
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <span>正在识别，请稍候...</span>
+                </div>
+                
+                <!-- 结果显示区域 -->
+                <div class="result-section">
+                    <div class="result-card">
+                        <div class="result-item">
+                            <span class="result-label">识别方言</span>
+                            <span class="result-value" id="dialect-result"></span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">置信度</span>
+                            <span class="result-value" id="confidence-result"></span>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill"></div>
+                            </div>
+                            <div class="confidence-text">置信度：<span id="confidence-percent"></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 回到顶部按钮 -->
+    <button id="back-to-top" title="回到顶部">↑</button>
+</body>
+</html>

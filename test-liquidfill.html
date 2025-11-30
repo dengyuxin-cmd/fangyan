@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>水球图测试</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts-liquidfill@3.1.0/dist/echarts-liquidfill.min.js"></script>
+    <style>
+        #test-chart {
+            width: 500px;
+            height: 500px;
+            margin: 50px auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center;">水球图测试</h1>
+    <div id="test-chart"></div>
+    
+    <script>
+        window.onload = function() {
+            console.log('开始初始化水球图...');
+            
+            // 确保ECharts和Liquidfill插件已加载
+            if (typeof echarts !== 'undefined') {
+                console.log('ECharts库已加载');
+                
+                // 初始化图表
+                const chart = echarts.init(document.getElementById('test-chart'));
+                console.log('图表实例已创建:', chart);
+                
+                // 简单的水球图配置
+                const option = {
+                    title: {
+                        text: '官话使用比例',
+                        left: 'center',
+                        textStyle: {
+                            fontSize: 20,
+                            fontWeight: 'bold'
+                        }
+                    },
+                    series: [
+                        {
+                            name: '官话',
+                            type: 'liquidFill',
+                            radius: '50%',
+                            center: ['50%', '50%'],
+                            data: [{ value: 0.7, name: '官话' }],
+                            color: ['#5470c6'],
+                            label: {
+                                show: true,
+                                formatter: '官话 70%',
+                                fontSize: 20,
+                                fontWeight: 'bold'
+                            }
+                        }
+                    ]
+                };
+                
+                // 设置图表配置
+                chart.setOption(option);
+                console.log('图表配置已设置');
+            } else {
+                console.error('ECharts库未加载');
+            }
+        };
+    </script>
+</body>
+</html>

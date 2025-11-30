@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>对数比例柱状图测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .histogram-container {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 300px;
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        .histogram-bar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            width: 80px;
+            height: 100%;
+        }
+        .bar {
+            width: 100%;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 50%, #1f618d 100%);
+            border-radius: 8px 8px 0 0;
+            transition: all 0.4s ease;
+            position: relative;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+        }
+        .bar-label {
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #2c3e50;
+            text-align: center;
+        }
+        .bar-value {
+            margin-top: 5px;
+            font-size: 12px;
+            color: #34495e;
+            text-align: center;
+        }
+        .controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #3498db;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .info {
+            background-color: #e8f4f8;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>对数比例柱状图测试</h1>
+        <div class="info">
+            <p><strong>测试说明：</strong></p>
+            <p>• 原始比例：直接按人口数据比例显示柱状图高度</p>
+            <p>• 对数比例：使用对数函数重新计算高度，使差异更均衡</p>
+        </div>
+        
+        <div class="controls">
+            <button onclick="showOriginalScale()">显示原始比例</button>
+            <button onclick="showLogScale()">显示对数比例</button>
+        </div>
+
+        <div class="histogram-container" id="test-histogram">
+            <div class="histogram-bar" data-population="96000">
+                <div class="bar" style="height: 96%;"></div>
+                <div class="bar-label">官话</div>
+                <div class="bar-value">9.6亿</div>
+            </div>
+            <div class="histogram-bar" data-population="8000">
+                <div class="bar" style="height: 8%;"></div>
+                <div class="bar-label">吴语</div>
+                <div class="bar-value">8000万</div>
+            </div>
+            <div class="histogram-bar" data-population="7000">
+                <div class="bar" style="height: 7%;"></div>
+                <div class="bar-label">粤语</div>
+                <div class="bar-value">7000万</div>
+            </div>
+            <div class="histogram-bar" data-population="6000">
+                <div class="bar" style="height: 6%;"></div>
+                <div class="bar-label">闽语</div>
+                <div class="bar-value">6000万</div>
+            </div>
+            <div class="histogram-bar" data-population="5000">
+                <div class="bar" style="height: 5%;"></div>
+                <div class="bar-label">客家话</div>
+                <div class="bar-value">5000万</div>
+            </div>
+            <div class="histogram-bar" data-population="4000">
+                <div class="bar" style="height: 4%;"></div>
+                <div class="bar-label">湘语</div>
+                <div class="bar-value">4000万</div>
+            </div>
+            <div class="histogram-bar" data-population="3000">
+                <div class="bar" style="height: 3%;"></div>
+                <div class="bar-label">赣语</div>
+                <div class="bar-value">3000万</div>
+            </div>
+        </div>
+
+        <div id="debug-info"></div>
+    </div>
+
+    <script>
+        // 显示原始比例
+        function showOriginalScale() {
+            const bars = document.querySelectorAll('#test-histogram .bar');
+            const populations = [96000, 8000, 7000, 6000, 5000, 4000, 3000];
+            const maxPop = Math.max(...populations);
+            
+            bars.forEach((bar, index) => {
+                const height = (populations[index] / maxPop) * 100;
+                bar.style.height = height + '%';
+            });
+            
+            document.getElementById('debug-info').innerHTML = '<div class="info">已切换到原始比例显示</div>';
+        }
+
+        // 显示对数比例
+        function showLogScale() {
+            const bars = document.querySelectorAll('#test-histogram .bar');
+            const populations = [96000, 8000, 7000, 6000, 5000, 4000, 3000];
+            
+            // 计算对数值
+            const logData = populations.map(pop => Math.log10(pop));
+            const maxLog = Math.max(...logData);
+            const minLog = Math.min(...logData);
+            
+            // 重新设置柱子高度（20%到90%之间）
+            bars.forEach((bar, index) => {
+                const logValue = logData[index];
+                const normalizedHeight = ((logValue - minLog) / (maxLog - minLog)) * 70 + 20;
+                bar.style.height = normalizedHeight + '%';
+            });
+            
+            document.getElementById('debug-info').innerHTML = '<div class="info">已切换为对数比例显示</div>';
+        }
+
+        // 页面加载时显示对数比例
+        window.addEventListener('load', function() {
+            setTimeout(showLogScale, 500);
+        });
+    </script>
+</body>
+</html>
